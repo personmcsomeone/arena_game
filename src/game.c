@@ -6,9 +6,10 @@ void Game_Update(Game* game)
 {
     if (game->isGameOver) return;
 
-    Player_Update(&game->player, game->deltaTime);
+    Player_Update(&game->player, game->deltaTime, game->world.arenaBounds);
     //Enemy_UpdateAll(game->enemies, MAX_ENEMIES, game->deltaTime);
     //World_Update(&game->world, game->deltaTime);
+    Game_UpdateCamera(&game->gameCamera, game->player.position, game->player.bounds.width/2);
 
     // Example collision check
     for (int i = 0; i < MAX_ENEMIES; i++)
@@ -24,6 +25,9 @@ void Game_Draw(Game* game)
 {
     BeginDrawing();
     ClearBackground(BLACK);
+    BeginMode2D(game->gameCamera);
+    
+    DrawRectangleRec(game->world.arenaBounds,RAYWHITE);
 
     for (int i = 0; i < MAX_ENEMIES; i++){
         //Enemy_Draw(&game->enemies[i]);
@@ -34,12 +38,26 @@ void Game_Draw(Game* game)
     if (game->isGameOver){
         DrawText("GAME OVER", 500, 300, 40, RED);
     }
-        
+    
+    EndMode2D();
+    //DrawHud
     EndDrawing();    
 }
 
+void Camera_Init(Camera2D* camera, Vector2 target){
+    camera->target = target;
+    camera->rotation = 0.0;
+    camera->offset = (Vector2){0.0,0.0};
+    camera->zoom = 1.0;
+}
+
 void Game_Init(Game* game){
-    Player_Init(&(game->player));
+    World_Init(&game->world);
+    
+    Player_Init(&(game->player), game->world.playerSpawn);
+
+    //init camera
+    Camera_Init(&game->gameCamera, game->player.position);
 
     game->deltaTime = 0;
 
@@ -47,3 +65,16 @@ void Game_Init(Game* game){
 
     game->score = 0;
 }
+void Game_UpdateCamera(Camera2D* camera, Vector2 target, float playerOffset){
+    camera->target = target;
+    camera->offset.x = GetScreenWidth()/2 - playerOffset;
+    camera->offset.y = GetScreenHeight()/2 - playerOffset;
+
+    if(IsKeyPressed(KEY_UP)){
+        camera->zoom += .05;
+    }
+    if(IsKeyPressed(KEY_DOWN)){
+        camera->zoom -= .05;
+    }
+}
+

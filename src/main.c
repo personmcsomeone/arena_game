@@ -12,7 +12,7 @@ void mainLoop(Game* game);
 int main(void)
 {
     InitWindow(1280, 720, "My Game");
-    SetTargetFPS(targetFPS);
+    SetTargetFPS(120);
     Game game = {0};
     Game_Init(&game);
 

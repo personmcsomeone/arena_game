@@ -8,6 +8,7 @@ typedef struct Player
     float speed;
 } Player;
 
-void Player_Init(Player* player);
-void Player_Update(Player* player, float dt);
+void Player_Init(Player* player, Vector2 spawn);
+void Player_Update(Player* player, float dt, Rectangle arenaBounds);
 void Player_Draw(Player* player);
+void Player_checkBounds(Player* player, Rectangle bounds);
