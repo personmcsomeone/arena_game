@@ -18,6 +18,8 @@ typedef struct Game
     bool isGameOver;
 } Game;
 
+
+
 void Game_Init(Game* game);
 void Game_Update(Game* game);
 void Camera_Init(Camera2D* camera, Vector2 target);
