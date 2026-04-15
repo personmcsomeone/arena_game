@@ -1,3 +1,4 @@
+//player.c
 #include "player.h"
 
 void Player_Move(Player* player, float dt){
@@ -58,11 +59,11 @@ void Player_Attack(Player* player, Camera2D gameCamera, float dt){
     }
 }
 
-void Player_Update(Player* player, Camera2D gameCamera, float dt, Rectangle arenaBounds)
+void Player_Update(Player* player, Camera2D gameCamera, float dt)
 {
-    Player_Move(player, dt);
+    //Player_Move(player, dt);
 
-    Player_checkBounds(player, arenaBounds);
+    //Player_checkBounds(player, arenaBounds);
 
     Player_Attack(player, gameCamera, dt);
 
@@ -74,7 +75,7 @@ void Player_Draw(Player* player)
 {
     int lineThk = 10;
     int lineLn = 200;
-    DrawRectangleRec(player->bounds, LIGHTGRAY);
+    DrawRectangleRec(player->bounds, BLUE);
 
     if(player->playerAttacking){
         Vector2 lineStart = {0};
@@ -94,8 +95,8 @@ void Player_Init(Player* player, Vector2 spawn){
     player->position.y = spawn.y;
     player->bounds.x = player->position.x;
     player->bounds.y = player->position.y;
-    player->bounds.width = 100;
-    player->bounds.height = 100;
+    player->bounds.width = TILE_SIZE;
+    player->bounds.height = TILE_SIZE;
     player->speed = 200.0f;
     player->attackDir = 0.0;
     player->playerAttacking = 0;

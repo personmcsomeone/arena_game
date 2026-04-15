@@ -1,6 +1,8 @@
+//player.h
 #pragma once
 #include <raylib.h>
 #include <raymath.h>
+#include "globals.h"
 
 typedef struct Player
 {
@@ -18,7 +20,7 @@ typedef struct Player
 } Player;
 
 void Player_Init(Player* player, Vector2 spawn);
-void Player_Update(Player* player, Camera2D gameCamera, float dt, Rectangle arenaBounds);
+void Player_Update(Player* player, Camera2D gameCamera, float dt);
 void Player_Draw(Player* player);
 void Player_checkBounds(Player* player, Rectangle bounds);
 void Player_Move(Player* player, float dt);
